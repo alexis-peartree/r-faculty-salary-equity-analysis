@@ -2,7 +2,7 @@
 
 **R · Exploratory Data Analysis · Statistical Inference · Regression · Quarto**
 
-## Executive summary
+## Executive Summary
 
 This project explores whether the observed salary difference between male and female faculty at one U.S. college persists after accounting for **years since PhD**. Using a published sample of **397 faculty records**, I compared group-level salary summaries, tested an unadjusted difference in means with ANOVA, and compared two nested OLS models. The purpose is to demonstrate how adding a relevant explanatory variable changes interpretation, not to claim a causal finding or a production-ready pay-equity audit.
 
@@ -21,7 +21,7 @@ Insights:
 **Business Insight:** The analysis identifies an observable salary disparity between male and female faculty. However, differences in experience and workforce composition highlight the importance of controlling for additional variables before attributing salary differences to gender.
 These findings establish the foundation for subsequent ANOVA testing and multivariate regression analysis.
 
-## Key findings
+## Key Findings
 
 | Measure | Finding |
 | --- | --- |
@@ -36,7 +36,7 @@ These findings establish the foundation for subsequent ANOVA testing and multiva
 **Interpretation:** Recorded sex is associated with salaries in the unadjusted data. After including years since PhD, the estimated coefficient decreases and is not statistically distinguishable from zero at the 5% level. That does **not** demonstrate no pay gap or prove that the remaining association has a causal interpretation.
 
 
-## Skills demonstrated
+## Skills Demonstrated
 
 - Descriptive summaries and grouped means/medians in R
 - Multivariable exploratory visualization using `GGally::ggpairs()`
@@ -45,17 +45,17 @@ These findings establish the foundation for subsequent ANOVA testing and multiva
 - Nested model comparison and interpretation of coefficients, p-values, and R²
 - Reproducible analytical storytelling with Quarto
 
-## Repository contents
+## Repository Contents
 
-| File | Why it is here |
+| File | Why It Is Here |
 | --- | --- |
-| `salary_equity_analysis.R` | Standalone, executable R analysis |
-| `salary_equity_analysis.qmd` | Reproducible analytical narrative with charts and findings |
-| `README.md` | Recruiter-facing project overview |
+| `faculty_salary_equity.R` | Standalone, executable R analysis |
+| `faculty_salary_equity.qmd` | Reproducible analytical narrative with charts and findings |
+| `README.md` | Project overview |
 
 **No CSV download is required.** The `Salaries` data are distributed through the `carData` R package.
 
-## Reproduce the analysis
+## Reproduce the Analysis
 
 1. In RStudio, install the packages **carData**, **psych**, and **GGally** if not already installed.
 2. Open `salary_equity_analysis.R` and run it for the console output and visualization.
@@ -63,11 +63,11 @@ These findings establish the foundation for subsequent ANOVA testing and multiva
 
 This portfolio adaptation was prepared from my January 2026 coursework. Please execute and verify it locally before treating it as a tested build.
 
-## Scope and responsible interpretation
+## Scope and Responsible Interpretation
 
 The data represent **2008–09 nine-month faculty salaries at one U.S. college**, not a random sample of current employers. The recorded sex groups are unequal in size. The models omit factors such as academic rank, discipline, and years of service. Results show **associations**, not evidence sufficient to prove or disprove discrimination; non-significance is not evidence of equality. R² values are **in-sample**, without out-of-sample validation.
 
-## Data attribution
+## Data Attribution
 
 `Salaries` is available in the **carData** package and documented in Fox and Weisberg, *An R Companion to Applied Regression* (2019). See [Salaries dataset documentation](https://rdrr.io/cran/carData/man/Salaries.html).
 
