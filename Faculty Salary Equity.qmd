@@ -1,0 +1,88 @@
+---
+title: "Faculty Salary Equity | Exploratory Analysis in R"
+subtitle: "Descriptive Statistics, ANOVA, and Nested OLS Regression"
+author: "Alexis Peartree"
+date: "2026-01-13"
+format:
+  html:
+    toc: true
+    code-fold: show
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Executive overview
+
+**Question:** How does the observed difference in faculty salaries by recorded sex change when years since PhD is included in a regression model?
+
+This educational analysis uses the `Salaries` data included with the `carData` R package. It analyzes the 2008–09 nine-month salaries of 397 faculty members at one U.S. college. The project illustrates descriptive statistics, visualization, analysis of variance (ANOVA), and nested ordinary least squares (OLS) regression. Results are observational and cannot establish discrimination or causality.
+
+```{r}
+#| label: setup
+required <- c("carData", "psych", "GGally")
+missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing)) stop("Please install: ", paste(missing, collapse = ", "))
+data("Salaries", package = "carData")
+stopifnot(nrow(Salaries) == 397)
+```
+
+## Data overview and group summaries
+
+```{r}
+head(Salaries)
+summary(Salaries)
+psych::describe(Salaries)
+aggregate(salary ~ sex, Salaries, median)
+aggregate(salary ~ sex, Salaries, mean)
+table(Salaries$sex)
+```
+
+The data contain 358 male and 39 female faculty members. The sample mean salary is approximately $115,090 for men and $101,002 for women, an **unadjusted** difference of approximately $14,088. The corresponding medians are $108,043 and $103,750. The imbalance in group sizes and omitted salary determinants matter when interpreting these figures.
+
+## Exploratory visual analysis
+
+```{r}
+#| label: fig-pairs
+#| fig-cap: "Salary, recorded sex, and years since PhD"
+#| fig-width: 10
+#| fig-height: 8
+plot_data <- data.frame(Salary = Salaries$salary,
+                        Gender = Salaries$sex,
+                        YearsSincePhD = Salaries$yrs.since.phd)
+GGally::ggpairs(plot_data, upper = list(combo = "box"))
+```
+
+The example reports a positive correlation of about 0.419 between salary and years since PhD. Such association motivates an adjusted comparison, but does not capture every possible salary determinant.
+
+## ANOVA: unadjusted means
+
+```{r}
+summary(aov(salary ~ sex, data = Salaries))
+```
+
+The unadjusted ANOVA yields a p-value of approximately 0.00567, evidence of a difference in mean salaries between the two recorded groups in this sample. It does not isolate the effect of sex from other correlated characteristics.
+
+## Regression models
+
+```{r}
+model_1 <- lm(salary ~ sex, data = Salaries)
+model_2 <- lm(salary ~ sex + yrs.since.phd, data = Salaries)
+summary(model_1)
+summary(model_2)
+anova(model_1, model_2)
+```
+
+- **Unadjusted model:** the male indicator coefficient is approximately **+$14,088** (p ≈ 0.00567), with **R² ≈ 0.0192**.
+- **Model including years since PhD:** the male indicator coefficient decreases to about **+$7,924** (p ≈ 0.0915), with **R² ≈ 0.1817**. Years since PhD has a positive estimated coefficient of approximately **+$958 per year** in this model.
+- **Nested-model ANOVA:** adding years since PhD improves in-sample fit (F ≈ 78.23, p < 2.2 × 10⁻¹⁶).
+
+## Interpretation and limitations
+
+Adding experience substantially improves the regression's explanatory fit and attenuates the observed coefficient associated with sex. At the conventional 5% significance threshold, this adjusted two-variable model does **not** reject a zero sex coefficient, but that is **not proof of equal pay**.
+
+This is a limited, cross-sectional educational example. It does not adjust for rank, discipline, years of service, performance, appointment type, or other relevant factors; the groups are substantially imbalanced. The historical single-institution dataset should not be generalized to contemporary colleges. Regression associations are not a causal test of discrimination, and **R² here measures in-sample fit, not validated forecasting accuracy**.
+
+**Data source:** `carData::Salaries`, documented in the `carData` package (Fox and Weisberg, *An R Companion to Applied Regression*).
