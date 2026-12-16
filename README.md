@@ -20,6 +20,22 @@ This project explores whether the observed salary difference between male and fe
 
 **Interpretation:** Recorded sex is associated with salaries in the unadjusted data. After including years since PhD, the estimated coefficient decreases and is not statistically distinguishable from zero at the 5% level. That does **not** demonstrate no pay gap or prove that the remaining association has a causal interpretation.
 
+## 📊 Exploratory Data Analysis | Salary, Gender & Experience
+This correlation matrix, developed using R's GGally package, explores relationships between faculty salaries, gender, and years since PhD.
+<img width="827" height="647" alt="ggpairs Data Analysis - Salary x Gender x Experience" src="https://github.com/user-attachments/assets/49697973-40d4-4dbe-8fdf-aaf560f99c9f" />
+
+
+Key Findings:
+
+- Salary Distribution: Male faculty exhibit higher median salaries and greater representation among the highest earners.
+- Experience and Compensation: Salary and years since PhD demonstrate a statistically significant positive correlation (r = 0.419, p < 0.001).
+- Gender Representation: Male faculty substantially outnumber female faculty within the dataset.
+- Experience Differences: Male faculty generally exhibit longer periods since earning their PhDs, suggesting that experience may contribute to observed salary differences.
+Business Insight:
+The analysis identifies an observable salary disparity between male and female faculty. However, differences in experience and workforce composition highlight the importance of controlling for additional variables before attributing salary differences to gender.
+These findings establish the foundation for subsequent ANOVA testing and multivariate regression analysis.
+
+
 ## Skills demonstrated
 
 - Descriptive summaries and grouped means/medians in R
